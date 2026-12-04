@@ -1,299 +1,351 @@
-import tkinter as tk
-import random
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun, Bapak</title>
+  <style>
+    :root {
+      --navy: #0d2638;
+      --card: #19394d;
+      --coral: #e9574f;
+      --muted: #a9bdc9;
+      --pink: #f1c4d0;
+      --mint: #7fc9b2;
+      --white: #f7f7f5;
+    }
 
-# ==================================
-# ROYAL BIRTHDAY - HBD BAPAK
-# ==================================
+    * { box-sizing: border-box; }
 
-root = tk.Tk()
-root.title("Royal Birthday | HBD BAPAK")
-root.geometry("900x650")
-root.configure(bg="#080F20")
-root.resizable(False, False)
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--navy);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
 
-BG = "#080F20"
-GOLD = "#E8C675"
-WHITE = "#FFFFFF"
-PANEL = "#14213A"
+    .page {
+      width: 100%;
+      max-width: 680px;
+      min-height: 100vh;
+      padding: 42px 24px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
 
-canvas = tk.Canvas(
-    root,
-    width=900,
-    height=650,
-    bg=BG,
-    highlightthickness=0
-)
-canvas.pack(fill="both", expand=True)
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 560px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 9vw, 4.2rem);
+      line-height: 1.03;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
 
-# ==================================
-# BACKGROUND STARS
-# ==================================
+    h1 span { color: var(--coral); }
 
-stars = []
+    .intro {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 4vw, 1.5rem);
+      line-height: 1.65;
+      margin: 20px auto 0;
+      max-width: 560px;
+    }
 
-for i in range(90):
-    x = random.randint(0, 900)
-    y = random.randint(0, 650)
+    .cake-area {
+      width: min(100%, 540px);
+      margin: 94px auto 22px;
+    }
 
-    star = canvas.create_text(
-        x, y,
-        text="✦",
-        fill=GOLD,
-        font=("Arial", random.randint(6, 13))
-    )
-    stars.append(star)
+    .cake {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 8px 0 rgba(0,0,0,.04));
+    }
 
-# ==================================
-# MAIN TITLE
-# ==================================
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker .8s ease-in-out infinite alternate;
+    }
 
-canvas.create_text(
-    450, 55,
-    text="A ROYAL CELEBRATION",
-    fill=GOLD,
-    font=("Georgia", 15, "bold")
-)
+    .flame.off { opacity: 0; animation: none; }
 
-canvas.create_text(
-    450, 115,
-    text="HAPPY BIRTHDAY",
-    fill=WHITE,
-    font=("Georgia", 37, "bold")
-)
+    @keyframes flicker {
+      from { transform: rotate(-4deg) scale(.96); }
+      to { transform: rotate(4deg) scale(1.05); }
+    }
 
-canvas.create_text(
-    450, 165,
-    text="BAPAK",
-    fill=GOLD,
-    font=("Georgia", 48, "bold")
-)
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--coral);
+      color: white;
+      padding: 19px 48px;
+      min-width: 210px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,.08);
+      transition: transform .15s, filter .15s;
+    }
 
-canvas.create_line(
-    300, 205, 600, 205,
-    fill=GOLD,
-    width=2
-)
+    button:hover { filter: brightness(1.07); transform: translateY(-2px); }
+    button:active { transform: translateY(1px); }
 
-# ==================================
-# BIRTHDAY CAKE
-# ==================================
+    .edit-name {
+      margin: 70px auto 0;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: inline-block;
+    }
 
-# Candle
-canvas.create_rectangle(
-    438, 275, 450, 335,
-    fill="#F3E5AB",
-    outline=""
-)
+    .edit-panel {
+      display: none;
+      margin: 16px auto 0;
+      max-width: 340px;
+      gap: 8px;
+    }
 
-canvas.create_rectangle(
-    488, 275, 500, 335,
-    fill="#F3E5AB",
-    outline=""
-)
+    .edit-panel.show { display: flex; }
 
-# Candle flames
-flame1 = canvas.create_oval(
-    437, 250, 451, 274,
-    fill="#FFB347",
-    outline=""
-)
+    input {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid #587487;
+      border-radius: 10px;
+      background: #17364a;
+      color: white;
+      padding: 12px;
+      font-size: 1rem;
+    }
 
-flame2 = canvas.create_oval(
-    487, 250, 501, 274,
-    fill="#FFB347",
-    outline=""
-)
+    .edit-panel button {
+      min-width: 0;
+      padding: 10px 18px;
+      font-size: 1rem;
+    }
 
-# Cake top
-canvas.create_oval(
-    325, 320, 575, 390,
-    fill="#F4D6A0",
-    outline=GOLD,
-    width=3
-)
+    .message-wrap {
+      display: none;
+      position: relative;
+      margin: 42px auto 0;
+      text-align: left;
+      max-width: 610px;
+    }
 
-# Cake body
-canvas.create_rectangle(
-    325, 350, 575, 440,
-    fill="#A45E3C",
-    outline=GOLD,
-    width=3
-)
+    .message-wrap.show { display: block; }
 
-# Cream decoration
-canvas.create_arc(
-    325, 325, 575, 395,
-    start=180,
-    extent=180,
-    outline=WHITE,
-    width=5,
-    style="arc"
-)
+    .message-card {
+      background: var(--card);
+      border: 1px solid rgba(183, 211, 222, .18);
+      border-radius: 24px;
+      padding: 42px 38px 38px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
 
-# Cake bottom
-canvas.create_oval(
-    325, 410, 575, 465,
-    fill="#F4D6A0",
-    outline=GOLD,
-    width=3
-)
+    .message-card h2 {
+      margin: 0 0 20px;
+      font: 700 2rem Georgia, "Times New Roman", serif;
+    }
 
-canvas.create_text(
-    450, 390,
-    text="HBD",
-    fill=WHITE,
-    font=("Georgia", 25, "bold")
-)
+    .message-card p {
+      font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+      line-height: 1.65;
+      margin: 0 0 24px;
+    }
 
-# ==================================
-# MESSAGE
-# ==================================
+    .message-card .signature {
+      font-weight: 700;
+      margin: 30px 0 0;
+    }
 
-canvas.create_text(
-    450, 500,
-    text="Wishing You Happiness, Health & Success",
-    fill=WHITE,
-    font=("Georgia", 14, "italic")
-)
+    .stamp {
+      position: absolute;
+      right: 22px;
+      top: -42px;
+      width: 140px;
+      height: 140px;
+      border: 6px solid var(--coral);
+      border-radius: 50%;
+      color: var(--coral);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      transform: rotate(-13deg);
+      background: rgba(13,38,56,.2);
+      font-family: Georgia, serif;
+    }
 
-canvas.create_text(
-    450, 530,
-    text="With Respect From All Your Students",
-    fill=GOLD,
-    font=("Georgia", 11)
-)
+    .stamp strong { font-size: 3.4rem; line-height: 1; }
+    .stamp small { font: 700 .8rem Arial, sans-serif; }
 
-# ==================================
-# POPUP FUNCTIONS
-# ==================================
+    .restart { display: none; margin: 28px auto 0; }
+    .restart.show { display: inline-block; }
 
-def open_message():
-    popup = tk.Toplevel(root)
-    popup.title("Birthday Letter")
-    popup.geometry("480x370")
-    popup.configure(bg=PANEL)
-    popup.resizable(False, False)
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 17px;
+      top: -24px;
+      opacity: .65;
+      animation: fall 5s linear forwards;
+      pointer-events: none;
+    }
 
-    tk.Label(
-        popup,
-        text="A LETTER FOR BAPAK",
-        bg=PANEL,
-        fg=GOLD,
-        font=("Georgia", 21, "bold")
-    ).pack(pady=25)
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(650deg); opacity: 0; }
+    }
 
-    tk.Label(
-        popup,
-        text=(
-            "Selamat ulang tahun, Bapak.\n\n"
-            "Semoga Bapak senantiasa diberikan\n"
-            "kesehatan, kebahagiaan, dan keberkahan.\n\n"
-            "Terima kasih atas ilmu, kesabaran,\n"
-            "serta bimbingan yang telah Bapak berikan.\n\n"
-            "Semoga setiap langkah Bapak selalu\n"
-            "dipenuhi kesuksesan dan kebaikan.\n\n"
-            "Hormat kami,\n"
-            "Seluruh Mahasiswa"
-        ),
-        bg=PANEL,
-        fg=WHITE,
-        font=("Georgia", 12),
-        justify="center"
-    ).pack(pady=10)
+    @media (max-width: 480px) {
+      .page { padding: 44px 20px 55px; }
+      .cake-area { margin-top: 82px; }
+      .message-card { padding: 42px 24px 30px; }
+      .stamp { width: 112px; height: 112px; right: 12px; top: -34px; }
+      .stamp strong { font-size: 2.7rem; }
+      .stamp small { font-size: .65rem; }
+      .edit-name { margin-top: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Selamat ulang<br>tahun,<br><span id="nameHeading">Bapak</span></h1>
+    <p class="intro">Ada lima lilin untuk <span id="nameIntro">Bapak</span>. Tiup dulu sebelum membuat permohonan.</p>
 
+    <div class="cake-area">
+      <svg class="cake" viewBox="0 0 540 390" role="img" aria-label="Kue ulang tahun dengan lima lilin">
+        <ellipse cx="270" cy="365" rx="245" ry="14" fill="#344b5a"/>
+        <!-- Lima lilin -->
+        <g>
+          <g transform="translate(170 0)">
+            <ellipse cx="0" cy="45" rx="30" ry="31" fill="#8c7835" opacity=".65"/>
+            <path class="flame" d="M0 14 C-17 34 -14 51 0 65 C14 50 17 34 0 14Z" fill="#ffc642"/>
+            <rect x="-9" y="75" width="18" height="68" rx="4" fill="#e9574f"/>
+          </g>
+          <g transform="translate(225 0)">
+            <ellipse cx="0" cy="45" rx="30" ry="31" fill="#8c7835" opacity=".65"/>
+            <path class="flame" d="M0 14 C-17 34 -14 51 0 65 C14 50 17 34 0 14Z" fill="#ffc642"/>
+            <rect x="-9" y="75" width="18" height="68" rx="4" fill="#f4c238"/>
+          </g>
+          <g transform="translate(280 0)">
+            <ellipse cx="0" cy="45" rx="30" ry="31" fill="#8c7835" opacity=".65"/>
+            <path class="flame" d="M0 14 C-17 34 -14 51 0 65 C14 50 17 34 0 14Z" fill="#ffc642"/>
+            <rect x="-9" y="75" width="18" height="68" rx="4" fill="#e9574f"/>
+          </g>
+          <g transform="translate(335 0)">
+            <ellipse cx="0" cy="45" rx="30" ry="31" fill="#8c7835" opacity=".65"/>
+            <path class="flame" d="M0 14 C-17 34 -14 51 0 65 C14 50 17 34 0 14Z" fill="#ffc642"/>
+            <rect x="-9" y="75" width="18" height="68" rx="4" fill="#f4c238"/>
+          </g>
+          <g transform="translate(390 0)">
+            <ellipse cx="0" cy="45" rx="30" ry="31" fill="#8c7835" opacity=".65"/>
+            <path class="flame" d="M0 14 C-17 34 -14 51 0 65 C14 50 17 34 0 14Z" fill="#ffc642"/>
+            <rect x="-9" y="75" width="18" height="68" rx="4" fill="#e9574f"/>
+          </g>
+        </g>
+        <!-- Kue tingkat atas -->
+        <rect x="120" y="140" width="300" height="105" rx="17" fill="#f1c4d0"/>
+        <path d="M120 140 H420 V163 C408 146 400 170 387 162 C373 153 364 181 348 164 C333 147 323 169 310 162 C295 151 285 178 269 161 C251 143 242 175 226 161 C208 145 197 177 181 162 C164 147 153 181 138 164 C130 156 124 151 120 153Z" fill="#fff"/>
+        <!-- Kue tingkat bawah -->
+        <rect x="58" y="245" width="424" height="110" rx="20" fill="#7fc9b2"/>
+        <path d="M58 245 H482 V270 C469 252 462 279 448 268 C432 253 420 282 405 268 C389 252 378 280 362 267 C345 252 334 281 318 266 C300 250 290 280 273 266 C255 250 245 280 228 266 C211 250 199 282 182 267 C166 251 153 281 137 267 C121 252 108 282 92 267 C76 252 66 257 58 263Z" fill="#fff"/>
+      </svg>
+    </div>
 
-def open_surprise():
-    popup = tk.Toplevel(root)
-    popup.title("Special Surprise")
-    popup.geometry("420x300")
-    popup.configure(bg=BG)
-    popup.resizable(False, False)
+    <button id="blowButton" type="button">Tiup lilin</button>
 
-    tk.Label(
-        popup,
-        text="✦ SURPRISE! ✦",
-        bg=BG,
-        fg=GOLD,
-        font=("Georgia", 25, "bold")
-    ).pack(pady=35)
+    <section class="message-wrap" id="message">
+      <div class="stamp"><strong>A+</strong><small>Dosen terbaik</small></div>
+      <div class="message-card">
+        <h2>Untuk <span id="nameCard">Bapak</span></h2>
+        <p>Terima kasih atas ilmu, kesabaran, dan bimbingan yang tidak pernah berhenti. Dari kelas Bapak, kami belajar bahwa mengerti lebih penting daripada sekadar hafal.</p>
+        <p>Semoga di usia yang baru ini <span class="nameInMessage">Bapak</span> selalu sehat, bahagia, dan dilimpahi rezeki. Semoga setiap langkah dan penelitian <span class="nameInMessage">Bapak</span> dimudahkan, dan semoga kami bisa membuat <span class="nameInMessage">Bapak</span> bangga.</p>
+        <p>Kalau ada nilai untuk kebaikan hati <span class="nameInMessage">Bapak</span>, tentu hanya satu yang pantas: A+.</p>
+        <p class="signature">— Dari mahasiswa <span class="nameInMessage">Bapak</span></p>
+      </div>
+    </section>
 
-    tk.Label(
-        popup,
-        text=(
-            "Today is your special day!\n\n"
-            "May your life always be filled\n"
-            "with joy, peace, and blessings.\n\n"
-            "HAPPY BIRTHDAY, BAPAK!\n\n"
-            "You are truly appreciated."
-        ),
-        bg=BG,
-        fg=WHITE,
-        font=("Georgia", 12),
-        justify="center"
-    ).pack()
+    <button class="restart" id="restartButton" type="button">Nyalakan lagi</button>
 
+    <div class="edit-name" id="editToggle">▸ Ubah nama</div>
+    <div class="edit-panel" id="editPanel">
+      <input id="nameInput" type="text" maxlength="30" placeholder="Masukkan nama">
+      <button id="saveName" type="button">Simpan</button>
+    </div>
+  </main>
 
-# ==================================
-# BUTTONS
-# ==================================
+  <script>
+    const flames = document.querySelectorAll('.flame');
+    const blowButton = document.getElementById('blowButton');
+    const restartButton = document.getElementById('restartButton');
+    const message = document.getElementById('message');
+    const editToggle = document.getElementById('editToggle');
+    const editPanel = document.getElementById('editPanel');
+    const nameInput = document.getElementById('nameInput');
 
-def create_button(text, command, x):
-    button = tk.Button(
-        root,
-        text=text,
-        command=command,
-        bg=GOLD,
-        fg=BG,
-        activebackground="#FFF0BE",
-        activeforeground=BG,
-        font=("Georgia", 11, "bold"),
-        relief="flat",
-        cursor="hand2"
-    )
+    function setName(value) {
+      const name = value.trim() || 'Bapak';
+      document.getElementById('nameHeading').textContent = name;
+      document.getElementById('nameIntro').textContent = name;
+      document.getElementById('nameCard').textContent = name;
+      document.querySelectorAll('.nameInMessage').forEach(el => el.textContent = name);
+      document.title = Selamat Ulang Tahun, ${name};
+      nameInput.value = name;
+    }
 
-    button.place(
-        x=x,
-        y=570,
-        width=190,
-        height=43
-    )
+    function makeConfetti() {
+      const colors = ['#e9574f', '#f4c238', '#7fc9b2', '#a9bdc9'];
+      for (let i = 0; i < 38; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = Math.random() * 1.5 + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 7000);
+      }
+    }
 
+    blowButton.addEventListener('click', () => {
+      flames.forEach(flame => flame.classList.add('off'));
+      blowButton.style.display = 'none';
+      message.classList.add('show');
+      restartButton.classList.add('show');
+      makeConfetti();
+      message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
-create_button(
-    "OPEN LETTER",
-    open_message,
-    235
-)
+    restartButton.addEventListener('click', () => {
+      flames.forEach(flame => flame.classList.remove('off'));
+      blowButton.style.display = 'inline-block';
+      message.classList.remove('show');
+      restartButton.classList.remove('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
-create_button(
-    "SPECIAL SURPRISE",
-    open_surprise,
-    475
-)
+    editToggle.addEventListener('click', () => {
+      editPanel.classList.toggle('show');
+      editToggle.textContent = editPanel.classList.contains('show') ? '▾ Tutup ubah nama' : '▸ Ubah nama';
+    });
 
-# ==================================
-# ANIMATION
-# ==================================
+    document.getElementById('saveName').addEventListener('click', () => {
+      setName(nameInput.value);
+      editPanel.classList.remove('show');
+      editToggle.textContent = '▸ Ubah nama';
+    });
 
-def animate():
-    for star in stars:
-        canvas.itemconfig(
-            star,
-            fill=random.choice([
-                GOLD, WHITE, "#B9A1E8"
-            ])
-        )
+    nameInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') document.getElementById('saveName').click();
+    });
 
-    for flame in [flame1, flame2]:
-        canvas.itemconfig(
-            flame,
-            fill=random.choice([
-                "#FFB347", "#FFE08A", "#FF8C42"
-            ])
-        )
-
-    root.after(400, animate)
-
-
-animate()
-root.mainloop()
+    setName('Bapak');
+  </script>
+</body>
+</html>
