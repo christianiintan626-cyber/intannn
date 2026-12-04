@@ -1,0 +1,299 @@
+import tkinter as tk
+import random
+
+# ==================================
+# ROYAL BIRTHDAY - HBD BAPAK
+# ==================================
+
+root = tk.Tk()
+root.title("Royal Birthday | HBD BAPAK")
+root.geometry("900x650")
+root.configure(bg="#080F20")
+root.resizable(False, False)
+
+BG = "#080F20"
+GOLD = "#E8C675"
+WHITE = "#FFFFFF"
+PANEL = "#14213A"
+
+canvas = tk.Canvas(
+    root,
+    width=900,
+    height=650,
+    bg=BG,
+    highlightthickness=0
+)
+canvas.pack(fill="both", expand=True)
+
+# ==================================
+# BACKGROUND STARS
+# ==================================
+
+stars = []
+
+for i in range(90):
+    x = random.randint(0, 900)
+    y = random.randint(0, 650)
+
+    star = canvas.create_text(
+        x, y,
+        text="✦",
+        fill=GOLD,
+        font=("Arial", random.randint(6, 13))
+    )
+    stars.append(star)
+
+# ==================================
+# MAIN TITLE
+# ==================================
+
+canvas.create_text(
+    450, 55,
+    text="A ROYAL CELEBRATION",
+    fill=GOLD,
+    font=("Georgia", 15, "bold")
+)
+
+canvas.create_text(
+    450, 115,
+    text="HAPPY BIRTHDAY",
+    fill=WHITE,
+    font=("Georgia", 37, "bold")
+)
+
+canvas.create_text(
+    450, 165,
+    text="BAPAK",
+    fill=GOLD,
+    font=("Georgia", 48, "bold")
+)
+
+canvas.create_line(
+    300, 205, 600, 205,
+    fill=GOLD,
+    width=2
+)
+
+# ==================================
+# BIRTHDAY CAKE
+# ==================================
+
+# Candle
+canvas.create_rectangle(
+    438, 275, 450, 335,
+    fill="#F3E5AB",
+    outline=""
+)
+
+canvas.create_rectangle(
+    488, 275, 500, 335,
+    fill="#F3E5AB",
+    outline=""
+)
+
+# Candle flames
+flame1 = canvas.create_oval(
+    437, 250, 451, 274,
+    fill="#FFB347",
+    outline=""
+)
+
+flame2 = canvas.create_oval(
+    487, 250, 501, 274,
+    fill="#FFB347",
+    outline=""
+)
+
+# Cake top
+canvas.create_oval(
+    325, 320, 575, 390,
+    fill="#F4D6A0",
+    outline=GOLD,
+    width=3
+)
+
+# Cake body
+canvas.create_rectangle(
+    325, 350, 575, 440,
+    fill="#A45E3C",
+    outline=GOLD,
+    width=3
+)
+
+# Cream decoration
+canvas.create_arc(
+    325, 325, 575, 395,
+    start=180,
+    extent=180,
+    outline=WHITE,
+    width=5,
+    style="arc"
+)
+
+# Cake bottom
+canvas.create_oval(
+    325, 410, 575, 465,
+    fill="#F4D6A0",
+    outline=GOLD,
+    width=3
+)
+
+canvas.create_text(
+    450, 390,
+    text="HBD",
+    fill=WHITE,
+    font=("Georgia", 25, "bold")
+)
+
+# ==================================
+# MESSAGE
+# ==================================
+
+canvas.create_text(
+    450, 500,
+    text="Wishing You Happiness, Health & Success",
+    fill=WHITE,
+    font=("Georgia", 14, "italic")
+)
+
+canvas.create_text(
+    450, 530,
+    text="With Respect From All Your Students",
+    fill=GOLD,
+    font=("Georgia", 11)
+)
+
+# ==================================
+# POPUP FUNCTIONS
+# ==================================
+
+def open_message():
+    popup = tk.Toplevel(root)
+    popup.title("Birthday Letter")
+    popup.geometry("480x370")
+    popup.configure(bg=PANEL)
+    popup.resizable(False, False)
+
+    tk.Label(
+        popup,
+        text="A LETTER FOR BAPAK",
+        bg=PANEL,
+        fg=GOLD,
+        font=("Georgia", 21, "bold")
+    ).pack(pady=25)
+
+    tk.Label(
+        popup,
+        text=(
+            "Selamat ulang tahun, Bapak.\n\n"
+            "Semoga Bapak senantiasa diberikan\n"
+            "kesehatan, kebahagiaan, dan keberkahan.\n\n"
+            "Terima kasih atas ilmu, kesabaran,\n"
+            "serta bimbingan yang telah Bapak berikan.\n\n"
+            "Semoga setiap langkah Bapak selalu\n"
+            "dipenuhi kesuksesan dan kebaikan.\n\n"
+            "Hormat kami,\n"
+            "Seluruh Mahasiswa"
+        ),
+        bg=PANEL,
+        fg=WHITE,
+        font=("Georgia", 12),
+        justify="center"
+    ).pack(pady=10)
+
+
+def open_surprise():
+    popup = tk.Toplevel(root)
+    popup.title("Special Surprise")
+    popup.geometry("420x300")
+    popup.configure(bg=BG)
+    popup.resizable(False, False)
+
+    tk.Label(
+        popup,
+        text="✦ SURPRISE! ✦",
+        bg=BG,
+        fg=GOLD,
+        font=("Georgia", 25, "bold")
+    ).pack(pady=35)
+
+    tk.Label(
+        popup,
+        text=(
+            "Today is your special day!\n\n"
+            "May your life always be filled\n"
+            "with joy, peace, and blessings.\n\n"
+            "HAPPY BIRTHDAY, BAPAK!\n\n"
+            "You are truly appreciated."
+        ),
+        bg=BG,
+        fg=WHITE,
+        font=("Georgia", 12),
+        justify="center"
+    ).pack()
+
+
+# ==================================
+# BUTTONS
+# ==================================
+
+def create_button(text, command, x):
+    button = tk.Button(
+        root,
+        text=text,
+        command=command,
+        bg=GOLD,
+        fg=BG,
+        activebackground="#FFF0BE",
+        activeforeground=BG,
+        font=("Georgia", 11, "bold"),
+        relief="flat",
+        cursor="hand2"
+    )
+
+    button.place(
+        x=x,
+        y=570,
+        width=190,
+        height=43
+    )
+
+
+create_button(
+    "OPEN LETTER",
+    open_message,
+    235
+)
+
+create_button(
+    "SPECIAL SURPRISE",
+    open_surprise,
+    475
+)
+
+# ==================================
+# ANIMATION
+# ==================================
+
+def animate():
+    for star in stars:
+        canvas.itemconfig(
+            star,
+            fill=random.choice([
+                GOLD, WHITE, "#B9A1E8"
+            ])
+        )
+
+    for flame in [flame1, flame2]:
+        canvas.itemconfig(
+            flame,
+            fill=random.choice([
+                "#FFB347", "#FFE08A", "#FF8C42"
+            ])
+        )
+
+    root.after(400, animate)
+
+
+animate()
+root.mainloop()
